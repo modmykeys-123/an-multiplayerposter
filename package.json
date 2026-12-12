@@ -2,11 +2,9 @@
   "name": "imposter-server",
   "version": "1.0.0",
   "description": "Authoritative Node.js + Socket.IO game server and WebRTC signaling relay for IMPOSTER",
-  "main": "src/index.js",
+  "main": "index.js",
   "scripts": {
-    "start": "node src/index.js",
-    "dev": "node --watch src/index.js",
-    "test": "node --test test/server.test.js"
+    "start": "node index.js"
   },
   "engines": {
     "node": ">=18.0.0"
