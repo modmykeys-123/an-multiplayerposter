@@ -212,8 +212,7 @@ class RoomManager {
       maxImposters,
       canStart:
         room.phase === PHASES.LOBBY &&
-        connectedCount >= 3 &&
-        room.settings.imposterCount <= this.getMaxImposters(connectedCount),
+        connectedCount >= 3,
       settings: {
         ...room.settings
       },
@@ -744,16 +743,11 @@ class RoomManager {
     }
     if (payload.imposterCount !== undefined) {
       const count = Number(payload.imposterCount);
-      const maxAllowed = this.getMaxImposters(room.players.length);
       if (!Number.isInteger(count) || count < 1 || count > 4) {
         return { ok: false, error: 'Imposter count must be between 1 and 4.' };
       }
-      if (count > maxAllowed) {
-        return {
-          ok: false,
-          error: `Max allowed imposters for ${room.players.length} players is ${maxAllowed}.`
-        };
-      }
+      // The host may pick any value from 1 to 4. When the match starts, the count is lowered
+      // automatically if there are too few players (at least 2 crew players are always kept).
       next.imposterCount = count;
     }
     if (payload.totalRounds !== undefined) {
