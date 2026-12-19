@@ -30,6 +30,22 @@ function createImposterServer(options = {}) {
 
   const startedAt = Date.now();
 
+  // Debug view: open <server>/debug in a browser to see the rooms (no room codes are shown).
+  app.get('/debug', (_req, res) => {
+    const rooms = [...roomManager.rooms.values()].map((room) => ({
+      isPublic: !!(room.settings && room.settings.isPublic),
+      phase: room.phase,
+      round: room.currentRound,
+      players: room.players.map((p) => ({ name: p.nickname, connected: p.connected, mic: !!p.micOn }))
+    }));
+    res.json({
+      status: 'ok',
+      uptimeSec: Math.floor((Date.now() - startedAt) / 1000),
+      roomCount: rooms.length,
+      rooms
+    });
+  });
+
   app.get('/health', (_req, res) => {
     res.json({
       status: 'ok',
